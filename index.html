@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f2f0ea">
+  <meta name="theme-color" content="#111522">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=1">
   <link rel="apple-touch-icon" href="./favicon.svg?v=1">
   <meta name="description" content="VEYΛORA Arcade — Play beyond what's next.">
   <title>VEYΛORA ARCADE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/style.css?v=community-calls-20261129-1">
-  <link rel="stylesheet" href="./css/redesign.css?v=editorial-20261130-1">
+  <link rel="stylesheet" href="./css/redesign.css?v=arcade-rebuild-20261130-2">
 </head>
 <body>
 <section id="login-view" class="login-screen" hidden aria-labelledby="login-title">
@@ -68,7 +68,7 @@
       <div class="side-label">MAIN MENU</div>
       <button class="nav-item active" type="button" data-view="discover"><span class="nav-symbol">⌂</span><span>Home</span><kbd>01</kbd></button>
       <button class="nav-item" type="button" data-view="library"><span class="nav-symbol">▦</span><span>Library</span><kbd>02</kbd></button>
-      <button class="nav-item" type="button" data-view="library"><span class="nav-symbol">▣</span><span>Store</span><kbd>03</kbd></button>
+
       <div class="sidebar-rule"></div>
       <div class="side-label">NETWORK</div>
       <button class="nav-item" id="nav-friends" type="button"><span class="nav-symbol">◎</span><span>Social</span><span class="nav-count">4</span></button>
@@ -76,112 +76,13 @@
       <button class="nav-item" id="nav-settings" type="button"><span class="nav-symbol">⚙</span><span>Settings</span></button>
       <div class="sidebar-spacer"></div>
       <div class="sidebar-device"><span class="device-light"></span><div><strong>VEYΛORA SYSTEM</strong><small>ALL SYSTEMS READY</small></div><span class="device-dots">•••</span></div>
-      <button id="cosmic-bell" class="cosmic-bell" type="button" data-cosmic-action="chat" aria-label="Notifications and community messages">♢<span></span></button>\n      <button id="sidebar-profile" class="sidebar-profile" type="button">
+      <button id="sidebar-profile" class="sidebar-profile" type="button">
         <span id="sidebar-avatar" class="avatar avatar-v">C</span><span class="profile-copy"><strong id="sidebar-username">Colton</strong><small>LOCAL PLAYER</small></span><span class="profile-more">⌄</span>
       </button>
     </aside>
 
-    <main class="main-shell">\n<section id="cosmic-dashboard" class="cosmic-dashboard" aria-label="Arcade dashboard">
-<div class="cosmic-center-column"><div id="cosmic-welcome-slot"></div><div id="cosmic-hero-slot"></div>
-<div class="cosmic-discovery-row"><div class="cosmic-subhead"><span>FEATURED MODS</span><a href="#library-section" data-view="library">VIEW LIBRARY ↗</a></div>
-<div class="cosmic-mini-grid"><article class="cosmic-mini-card mini-echo"><span class="mini-mark">E/01</span><strong>PROJECT: ECHO</strong><small>SCANNING / SURVIVAL</small></article><article class="cosmic-mini-card mini-signal"><span class="mini-mark">LS/08</span><strong>THE LAST SIGNAL</strong><small>CO-OP / EXPLORATION</small></article><article class="cosmic-mini-card mini-neon"><span class="mini-mark">NR/02</span><strong>NEON RUN</strong><small>ARCADE / SPEED</small></article></div>
-<div class="cosmic-subhead release-head"><span>NEW RELEASES</span><a href="#library-section" data-view="library">EXPLORE ALL ↗</a></div><div id="cosmic-release-slot" class="cosmic-release-strip"></div></div></div>
-<aside class="cosmic-right-column">
-<div class="cosmic-widget cosmic-status-widget"><div class="cosmic-widget-head"><span>SYSTEM STATUS</span><small>LOCAL SIMULATION</small></div><div class="cosmic-telemetry-grid">
-<div class="cosmic-telemetry"><div><span>GPU</span><strong id="telemetry-gpu">43°C</strong></div><svg viewBox="0 0 120 30"><polyline id="spark-gpu" points="0,20 12,18 24,21 36,12 48,15 60,8 72,13 84,9 96,12 108,5 120,8"/></svg></div>
-<div class="cosmic-telemetry"><div><span>CPU</span><strong id="telemetry-cpu">28°C</strong></div><svg viewBox="0 0 120 30"><polyline id="spark-cpu" points="0,18 12,16 24,19 36,15 48,17 60,12 72,16 84,10 96,14 108,11 120,13"/></svg></div>
-<div class="cosmic-telemetry"><div><span>NETWORK</span><strong id="telemetry-network">47ms</strong></div><svg viewBox="0 0 120 30"><polyline id="spark-network" points="0,8 12,12 24,9 36,18 48,14 60,20 72,13 84,18 96,11 108,16 120,12"/></svg></div>
-<div class="cosmic-telemetry"><div><span>LATENCY</span><strong id="telemetry-latency">41ms</strong></div><svg viewBox="0 0 120 30"><polyline id="spark-latency" points="0,20 12,20 24,19 36,4 48,20 60,18 72,20 84,8 96,19 108,18 120,19"/></svg></div>
-</div><p class="cosmic-widget-note">Illustrative values only — this page cannot read device temperatures.</p></div>
-<div class="cosmic-widget cosmic-quick-widget"><div class="cosmic-widget-head"><span>QUICK LAUNCH</span><small>SHORTCUTS</small></div><div class="cosmic-shortcuts">
-<button type="button" data-cosmic-action="home"><span>⌂</span><small>HOME</small></button><button type="button" data-cosmic-action="library"><span>▦</span><small>LIBRARY</small></button><button type="button" data-cosmic-action="chat"><span>◌</span><small>CHAT</small></button><button type="button" data-cosmic-action="friends"><span>◎</span><small>FRIENDS</small></button><button type="button" data-cosmic-action="settings"><span>⚙</span><small>SETTINGS</small></button><button type="button" data-cosmic-action="featured"><span>▶</span><small>PLAY</small></button>
-</div></div><div id="cosmic-community-slot" class="cosmic-community-slot"></div></aside><div id="cosmic-library-slot" class="cosmic-library-column"></div></section>
-      <header class="topbar">
-        <div class="breadcrumb"><span>VEYΛORA</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">HOME</strong></div>
-        <div class="topbar-actions">
-          <div class="connection-status"><span class="status-light"></span><span id="status-text">SYSTEM READY</span></div>
-          <div class="live-player-count" title="Players currently connected to VEYΛORA Arcade"><span class="status-light"></span><strong id="live-visitors">—</strong><span>PLAYERS ONLINE</span></div>
-          <button id="top-chat" class="icon-button top-chat-button" type="button" aria-label="Open community chat" title="Community chat">CHAT<span class="chat-unread-badge" hidden></span></button>
-          <button id="top-friends" class="icon-button" type="button" aria-label="Open friends" title="Friends">◎</button>
-          <button id="top-settings" class="icon-button" type="button" aria-label="Open settings" title="Settings">⚙</button>
-          <button id="top-profile" class="top-profile" type="button"><span id="top-avatar" class="avatar avatar-v">C</span><span id="top-username">Colton</span><span>⌄</span></button>
-        </div>
-      </header>
+    <main class="main-shell">
 
-      <section class="welcome-row">
-        <div><p class="eyebrow"><span class="status-light"></span> YOUR ARCADE IS READY</p><h1>Good to have you back, <span id="welcome-username">Player</span><span class="accent-dot">.</span></h1><p class="muted-copy">Your next session starts here. Pick up where you left off.</p></div>
-        <div class="welcome-meta"><span class="meta-label">SYSTEM TIME</span><strong id="clock-label">--:--</strong><span class="meta-label">ARCADE NETWORK</span><strong class="green-text">CONNECTED LOCALLY</strong></div>
-      </section>
-
-      <section class="hero-card" aria-label="Featured game">
-        <div class="hero-art"><div class="hero-grid"></div><div class="hero-glow"></div><div class="hero-moon"></div><div class="hero-terrain terrain-back"></div><div class="hero-terrain terrain-front"></div><div class="hero-cube cube-a"></div><div class="hero-cube cube-b"></div><div class="hero-cube cube-c"></div><div class="hero-vertical">VΛ / 026</div></div>
-        <div class="hero-copy">
-          <div class="hero-badges"><span class="pill pill-live"><span></span> FEATURED</span><span class="pill">BROWSER EDITION</span></div>
-          <p class="hero-kicker">THE BLOCK-BUILDING CLASSIC</p>
-          <h2>EAGLER<span>CRAFT</span></h2>
-          <p class="hero-description">Build your world. Explore the unknown. Jump into Eaglercraft 26.2 directly from your arcade.</p>
-          <div class="hero-actions"><button id="play-btn" class="button button-primary" type="button"><span class="play-triangle">▶</span> PLAY NOW <span>↗</span></button><button id="hero-library" class="button button-secondary" type="button">VIEW LIBRARY <span>→</span></button></div>
-          <div class="hero-specs"><span><small>BUILD</small><strong>26.2</strong></span><span><small>PLATFORM</small><strong>BROWSER</strong></span><span><small>STATUS</small><strong class="green-text">AVAILABLE</strong></span></div>
-        </div>
-      </section>
-
-      <section class="continue-section">
-        <div class="section-head"><div><p class="eyebrow">YOUR SESSION / RECENT</p><h2>Continue playing<span class="accent-dot">.</span></h2></div><button id="clear-recent" class="text-button" type="button">CLEAR HISTORY ↗</button></div>
-        <div id="recent-games" class="recent-grid"><p class="empty-state">Your recent games will appear here.</p></div>
-      </section>
-
-      <section id="library-section" class="library-section">
-        <div class="section-head library-head"><div><p class="eyebrow">YOUR COLLECTION / LIBRARY</p><h2 id="library-heading">Game library<span class="accent-dot">.</span></h2><p class="muted-copy">Your installed, browser, and experimental games in one place.</p></div><div class="library-counter"><strong id="library-count">04</strong><span>GAMES<br>IN LIBRARY</span></div></div>
-        <div class="store-toolbar"><label class="search-field"><span>⌕</span><input id="game-search" type="search" placeholder="Search games..." aria-label="Search games"><kbd>SEARCH</kbd></label><div class="filter-group"><button type="button" class="filter-button active" data-filter="all">ALL</button><button type="button" class="filter-button" data-filter="browser">BROWSER</button><button type="button" class="filter-button" data-filter="experimental">LABS</button></div></div>
-        <div id="library-grid" class="library-grid">
-          <article id="game-eaglercraft" class="game-card" data-category="browser" data-game="Eaglercraft 26.2">
-            <div class="game-art art-eagler"><span class="art-chip">VEYΛORA SELECT</span><div class="voxel voxel-a"></div><div class="voxel voxel-b"></div><div class="voxel voxel-c"></div><div class="art-title">26<span>.</span>2</div><span class="art-foot">WEB BUILD / CURRENT</span></div>
-            <div class="game-info"><div class="game-meta"><span class="available-dot">● AVAILABLE NOW</span><button class="favorite-toggle" type="button" aria-label="Toggle Eaglercraft favorite" data-favorite="eaglercraft">♡</button></div><h3>Eaglercraft 26.2</h3><p>The current browser build. Start a new world or continue exploring.</p><button class="button button-card" type="button" data-launch="eaglercraft">LAUNCH GAME <span>↗</span></button></div>
-          </article>
-          <article id="game-ssf2" class="game-card" data-category="browser" data-game="Super Smash Flash 2">
-            <div class="game-art art-ssf2"><span class="art-chip">FIGHTER / BROWSER</span><div class="ssf2-emblem">SSF<span>2</span></div><span class="art-foot">SUPER SMASH FLASH 2</span></div>
-            <div class="game-info"><div class="game-meta"><span class="available-dot">● RUFFLE PLAYER</span><button class="favorite-toggle" type="button" aria-label="Toggle Super Smash Flash 2 favorite" data-favorite="ssf2">♡</button></div><h3>Super Smash Flash 2</h3><p>Just the Ruffle game player, embedded in VEYΛORA Arcade — no external website interface.</p><button class="button button-card" type="button" data-launch="ssf2">PLAY SSF2 <span>↗</span></button></div>
-          </article>
-          <article id="game-neon" class="game-card" data-category="browser" data-game="Neon Run">
-            <div class="game-art art-neon"><span class="art-chip">VEYΛORA ORIGINAL</span><div class="neon-ring"></div><div class="art-title neon-title">NEON<br>RUN</div><span class="art-foot">ARCADE / WEB EDITION</span></div>
-            <div class="game-info"><div class="game-meta"><span class="available-dot">● AVAILABLE NOW</span><button class="favorite-toggle" type="button" aria-label="Toggle Neon Run favorite" data-favorite="neon">♡</button></div><h3>Neon Run</h3><p>Fast arcade action in a neon world. Launch it from the VEYΛORA library.</p><button class="button button-card" type="button" data-launch="neon">PLAY NEON RUN <span>↗</span></button></div>
-          </article>
-          <article id="game-yippie" class="game-card" data-category="browser" data-game="Yippie">
-            <div class="game-art art-neon"><span class="art-chip">GODOT / WEB</span><div class="art-title neon-title">YIPPIE<span>.</span></div><span class="art-foot">VEYΛORA / NEW RELEASE</span></div>
-            <div class="game-info"><div class="game-meta"><span class="available-dot">● GODOT WEB BUILD</span><button class="favorite-toggle" type="button" aria-label="Toggle Yippie favorite" data-favorite="yippie">♡</button></div><h3>Yippie</h3><p>A new Godot-powered game, playable directly inside VEYΛORA Arcade.</p><button class="button button-card" type="button" data-launch="yippie">PLAY YIPPIE <span>↗</span></button></div>
-          </article>
-          <article id="game-last-signal" class="game-card" data-category="browser" data-game="The Last Signal">
-            <div class="game-art art-neon"><span class="art-chip">VEYΛORA ORIGINAL / HORROR</span><div class="art-title neon-title">LAST<br>SIGNAL<span>.</span></div><span class="art-foot">NORTHSTAR RESEARCH / INCIDENT 008</span></div>
-            <div class="game-info"><div class="game-meta"><span class="available-dot">● BROWSER GAME</span><button class="favorite-toggle" type="button" aria-label="Toggle The Last Signal favorite" data-favorite="last-signal">♡</button></div><h3>The Last Signal</h3><p>Explore the abandoned facility, restore the power, and uncover what happened. Play solo or team up in co-op.</p><button class="button button-card" type="button" data-launch="last-signal">PLAY THE LAST SIGNAL <span>↗</span></button></div>
-          </article>
-          <article id="game-project-echo" class="game-card" data-category="browser" data-game="PROJECT: ECHO">
-            <div class="game-art art-neon"><span class="art-chip">VEYΛORA ORIGINAL / GODOT</span><div class="art-title neon-title">PROJECT<br><span>ECHO.</span></div><span class="art-foot">SCANNING / SURVIVAL</span></div>
-            <div class="game-info"><div class="game-meta"><span class="available-dot">● BROWSER GAME</span><button class="favorite-toggle" type="button" aria-label="Toggle PROJECT: ECHO favorite" data-favorite="project-echo">♡</button></div><h3>PROJECT: ECHO</h3><p>Explore the environment with your scanner, track important signals, and survive what is hiding nearby.</p><button class="button button-card" type="button" data-launch="project-echo">PLAY PROJECT: ECHO <span>↗</span></button></div>
-          </article>
-          <article id="game-new-game" class="game-card" data-category="experimental" data-game="New Game">
-            <div class="game-art art-neon"><span class="art-chip">WINDOWS / PORTABLE</span><div class="art-title neon-title">NEW<br>GAME</div><span class="art-foot">VEYΛORA / DESKTOP EDITION</span></div>
-            <div class="game-info"><div class="game-meta"><span class="available-dot">● WINDOWS BUILD</span></div><h3>New Game</h3><p>Download the portable Windows edition and play it on your PC.</p><a class="button button-card" href="https://github.com/Coolboy8297/idk/releases/download/new-game-latest/New.Game.exe">DOWNLOAD WINDOWS EXE <span>↓</span></a></div>
-          </article>
-          <article id="game-android" class="game-card" data-category="experimental" data-game="Android Lab">
-            <div class="game-art art-android"><span class="art-chip">EXPERIMENTAL</span><div class="android-orbit"></div><div class="art-title lab-title">ANDROID<br>LAB</div><span class="art-foot">AFTERBURNER / WASM</span></div>
-            <div class="game-info"><div class="game-meta"><span class="lab-dot">◇ EXPERIMENTAL</span><button class="favorite-toggle" type="button" aria-label="Toggle Android Lab favorite" data-favorite="android">♡</button></div><h3>Android Lab</h3><p>Explore the Afterburner project. The browser emulator requires a compatible proxy server.</p><button class="button button-card" type="button" data-launch="android">VIEW PROJECT <span>↗</span></button></div>
-          </article>
-          <article id="game-xbox" class="game-card" data-category="experimental" data-game="VEYΛORA Xbox Lab">
-            <div class="game-art art-xbox"><span class="art-chip">EXPERIMENTAL</span><div class="xbox-ring">X</div><div class="art-title lab-title">360 LAB</div><span class="art-foot">CONSOLE EXPERIMENTS</span></div>
-            <div class="game-info"><div class="game-meta"><span class="lab-dot">◇ EXPERIMENTAL</span><button class="favorite-toggle" type="button" aria-label="Toggle Xbox Lab favorite" data-favorite="xbox">♡</button></div><h3>VEYΛORA Xbox Lab</h3><p>Open the console experiments hub and its browser-playable routes.</p><button class="button button-card" type="button" data-launch="xbox">OPEN XBOX LAB <span>↗</span></button></div>
-          </article>
-        </div>
-        <section id="other-versions-section" class="extra-versions" hidden><div class="section-head"><div><p class="eyebrow">EAGLERCRAFT / EXTRA BUILDS</p><h2>Other versions<span class="accent-dot">.</span></h2></div></div><div id="other-versions-grid" class="library-grid"></div></section>
-        <div id="no-games" class="no-games" hidden><strong>Nothing found.</strong><span>Try another search or category.</span><button id="reset-search" class="text-button" type="button">RESET FILTERS ↗</button></div>
-      </section>
-      <footer class="console-footer"><span class="footer-logo">V.</span><span>VEYΛORA ARCADE</span><span>PLAY BEYOND WHAT'S NEXT</span><span id="footer-player">PLAYER / COLTON</span></footer>
-    </main>
-  </div>
-
-  <section id="game-view" class="game-screen" hidden>
-    <header class="game-topbar"><button id="exit-game" class="game-exit" type="button">← <span>ARCADE</span></button><div class="game-now"><span class="status-light"></span><strong id="game-title">Eaglercraft 26.2</strong></div><div class="game-actions"><button id="reload-game" class="icon-button" type="button" title="Reload game" aria-label="Reload game">↻</button><button id="fullscreen-game" class="icon-button" type="button" title="Fullscreen" aria-label="Fullscreen">⛶</button></div></header>
-    <div id="game-container" class="game-container"><div id="game-loader" class="game-loader"><div class="loader-mark">V<span>.</span></div><div class="loader-track"><span></span></div><p id="loader-text">STARTING GAME</p><button id="retry-game" class="button button-secondary" type="button">RELOAD GAME ↻</button></div><iframe id="game-frame" class="game-frame" title="Game window" allow="fullscreen; autoplay; gamepad; clipboard-write; cross-origin-isolated" allowfullscreen></iframe></div>
-  </section>
 
   <div id="settings-dialog" class="dialog-backdrop" hidden><section class="dialog-panel" role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <div class="dialog-head"><div><p class="eyebrow">SYSTEM / PERSONALIZATION</p><h2 id="settings-title">Settings<span class="accent-dot">.</span></h2></div><button class="dialog-close" type="button" data-close-dialog aria-label="Close settings">×</button></div>
@@ -265,6 +166,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
-  <script src="./js/script.js?v=presence-activity-limit-20261130-2"></script>\n  <script src="./js/cosmic-dashboard.js?v=cosmic-20261130-1"></script>
+  <script src="./js/script.js?v=presence-activity-limit-20261130-2"></script>
+  <script src="./js/arcade-layout.js?v=arcade-rebuild-20261130-2"></script>
 </body>
 </html>
