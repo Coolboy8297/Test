@@ -568,3 +568,15 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 @media(max-width:1000px){#home-view .arcade-stage{grid-template-columns:minmax(0,1fr) 275px!important}#home-view .main-shell{padding-right:16px;padding-left:16px}#home-view .topbar{width:calc(100% + 32px);margin-right:-16px;margin-left:-16px}}
 @media(max-width:780px){#home-view .arcade-stage{grid-template-columns:minmax(0,1fr)!important}#home-view .arcade-social-column{position:static!important;max-height:none;order:2}#home-view .arcade-main-column{order:1}#home-view .topbar{height:auto;min-height:60px;padding:8px 12px;gap:7px}#home-view .arcade-main-nav button{padding:8px 6px;font-size:8px}#home-view .topbar>.search-field{display:none!important}}
 @media(max-width:560px){#home-view .main-shell{padding:0 10px 30px}#home-view .topbar{width:calc(100% + 20px);margin:0 -10px 12px;padding:8px 9px;flex-wrap:wrap}#home-view .topbar .arcade-wordmark strong{font-size:17px}#home-view .topbar .arcade-main-nav{order:3;flex-basis:100%;justify-content:space-around}#home-view .topbar .topbar-actions{margin-left:auto}#home-view .recent-grid{grid-template-columns:minmax(0,1fr)}#home-view .hero-card{min-height:260px}}
+
+/* Fix native hidden behavior against explicit component display rules. */
+[hidden]{display:none!important}
+.profile-menu{z-index:9000;min-width:205px}
+#home-view .topbar{position:relative!important}
+#home-view .topbar .arcade-wordmark,#home-view .topbar .arcade-main-nav{display:flex!important;visibility:visible!important;opacity:1!important}
+#home-view .topbar .arcade-main-nav{align-items:center;justify-content:center;gap:clamp(8px,1.5vw,24px)}
+#home-view .topbar .arcade-main-nav button{border:0;border-bottom:2px solid transparent;background:transparent;color:#aab5c9;padding:12px 8px;font:600 10px Rajdhani,sans-serif;letter-spacing:1px;cursor:pointer}
+#home-view .topbar .arcade-main-nav button:hover,#home-view .topbar .arcade-main-nav button[data-view-active="true"]{border-bottom-color:#00d2ff;color:#effaff}
+#home-view .topbar .arcade-wordmark strong{color:#f3f7ff;font:700 23px Rajdhani,sans-serif;letter-spacing:2px}
+#home-view .topbar .arcade-wordmark span{margin-top:2px;color:#00d2ff;font:600 8px Rajdhani,sans-serif;letter-spacing:3px}
+@media(max-width:780px){#home-view .topbar .arcade-main-nav{justify-content:flex-start;overflow-x:auto}}
