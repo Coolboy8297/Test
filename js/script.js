@@ -225,9 +225,9 @@
     const titleMap = {discover:"HOME", library:"GAME LIBRARY", favorites:"FAVORITES"};
     if (crumb) crumb.textContent = titleMap[view] || "HOME";
     if (heading) heading.innerHTML = view === "favorites" ? 'Your favorites<span class="accent-dot">.</span>' : 'Game library<span class="accent-dot">.</span>';
-    if (hero) hero.hidden = view !== "discover";
-    if (continueSection) continueSection.hidden = view === "favorites";
-    if (librarySection) librarySection.hidden = view === "discover";
+    if (hero) hero.hidden = false;
+    if (continueSection) continueSection.hidden = false;
+    if (librarySection) librarySection.hidden = false;
     if (view === "favorites") {
       favoritesOnly = true;
       updateFavoriteFilterButton();
@@ -481,7 +481,7 @@
     }
   }
   function closeOverlays() {
-    [settingsDialog,friendsDialog,announcementDialog,communityDialog].forEach(dialog => { if (dialog) dialog.hidden = true; });
+    [settingsDialog,friendsDialog,announcementDialog].forEach(dialog => { if (dialog) dialog.hidden = true; });
     if (communityMessagesRef) communityMessagesRef.off("value");
     closeProfileMenu();
   }
