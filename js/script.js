@@ -604,7 +604,7 @@
   $("#sign-out").addEventListener("click",signOut);
   async function openCommunityChat() {
     closeOverlays();
-    communityDialog.hidden = false;
+    communityDialog.hidden = true;
     if ("Notification" in window && Notification.permission === "default") {
       try { await Notification.requestPermission(); } catch (_) {}
     }
