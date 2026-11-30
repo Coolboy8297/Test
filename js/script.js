@@ -487,7 +487,7 @@
   }
 
   function updateChatUnreadUI() {
-    [$("#top-chat"),$("#nav-community")].forEach(button => {
+    [$("#top-chat"),$("#nav-community"),$("#cosmic-bell")].forEach(button => {
       if (!button) return;
       let badge = $(".chat-unread-badge",button);
       if (!badge) {
