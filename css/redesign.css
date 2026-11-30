@@ -436,3 +436,40 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 
 .cosmic-bell{position:relative}.cosmic-bell .chat-unread-badge{position:absolute;top:-5px;right:-5px;min-width:15px;height:15px;box-shadow:0 0 0 2px #0b0d14}
 .sidebar-profile .avatar{position:relative}.sidebar-profile .avatar:after{content:"";position:absolute;top:-1px;right:-1px;width:8px;height:8px;border:2px solid #0b0d14;border-radius:50%;background:#ed5d7d}
+
+/* FIX: every legacy modal must use the cosmic theme, not the old paper palette */
+.dialog-backdrop,.modal-backdrop{background:rgba(2,5,12,.78)!important;backdrop-filter:blur(12px)!important}
+.dialog-panel,.modal-panel,.community-dialog-panel,
+#friends-dialog .dialog-panel,#settings-dialog .dialog-panel,
+#announcement-dialog .dialog-panel{
+ color:#edf3ff!important;
+ border:1px solid rgba(255,255,255,.11)!important;
+ border-radius:16px!important;
+ background:rgba(17,22,35,.96)!important;
+ box-shadow:0 28px 90px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.035)!important;
+}
+.dialog-panel h1,.dialog-panel h2,.dialog-panel h3,
+.modal-panel h1,.modal-panel h2,.modal-panel h3,
+.dialog-panel strong,.dialog-panel label{color:#edf3ff}
+.dialog-panel p,.dialog-panel .muted-copy,.modal-panel p{color:#9ba7bc!important}
+.dialog-head{border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:14px}
+.dialog-close{border-color:rgba(255,255,255,.14)!important;border-radius:8px!important;color:#dce6f7!important;background:rgba(255,255,255,.035)!important}
+.dialog-close:hover{border-color:rgba(0,210,255,.5)!important;background:rgba(0,210,255,.09)!important;color:#00d2ff!important}
+.dialog-foot{border-top:1px solid rgba(255,255,255,.09)!important;color:#8190a8!important}
+.friends-list{border-top-color:rgba(255,255,255,.1)!important}
+.friend-entry{border-bottom:1px solid rgba(255,255,255,.1)!important;color:#e7eefb!important}
+.friend-entry>div strong{color:#f1f5ff!important}
+.friend-entry>div small{color:#8794aa!important}
+.friend-status{border-color:rgba(255,255,255,.15)!important;background:rgba(255,255,255,.045)!important;color:#9aa7bb!important}
+.friend-status.friend-local{border-color:rgba(81,214,154,.35)!important;background:rgba(81,214,154,.08)!important;color:#63dba8!important}
+.friend-note{border:1px solid rgba(255,255,255,.07)!important;border-radius:8px!important;background:rgba(5,10,18,.65)!important;color:#78869b!important}
+.dialog-panel input,.dialog-panel select,.dialog-panel textarea,
+.modal-panel input,.modal-panel select,.modal-panel textarea{
+ border-color:rgba(255,255,255,.13)!important;border-radius:8px!important;
+ background:rgba(4,9,18,.78)!important;color:#edf3ff!important;
+}
+.dialog-panel input::placeholder,.dialog-panel textarea::placeholder{color:#718098!important}
+.settings-tab{border-color:rgba(255,255,255,.12)!important;border-radius:8px!important;color:#9ba7bc!important}
+.settings-tab.active{border-color:rgba(0,210,255,.35)!important;background:rgba(0,210,255,.1)!important;color:#00d2ff!important}
+.system-info-row{border-bottom-color:rgba(255,255,255,.09)!important;color:#9ba7bc!important}
+.system-info-row strong{color:#edf3ff!important}
