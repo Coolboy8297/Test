@@ -1,547 +1,392 @@
-/* VEYΛORA Arcade — visual overhaul layer
-   Presentation only: existing HTML hooks, game routes, Firebase and JS behavior stay intact. */
+/* VEYΛORA — editorial arcade redesign
+   Replaces the previous visual system. Functional markup and IDs remain intact. */
 :root{
-  --bg:#080a12;
-  --panel:#111522;
-  --panel2:#171d2d;
-  --line:#283047;
-  --text:#f4f5ff;
-  --muted:#9aa3bb;
-  --accent:#a78bfa;
-  --accent-soft:#211b38;
-  --danger:#ff718e;
-  --surface-glass:rgba(17,21,34,.82);
-  --shadow-soft:0 24px 70px rgba(0,0,0,.28);
-  color-scheme:dark;
-  font-family:Manrope,system-ui,sans-serif;
+  --bg:#f2f0ea;--surface:#fffefa;--surface-2:#e8e5dc;--ink:#171a20;--muted:#6e7074;
+  --line:#d4d0c6;--accent:#3157dc;--accent-2:#f0a24a;--good:#27754d;--danger:#bd3947;
+  --shadow:0 18px 50px rgba(25,28,34,.09);--radius:3px;
+  color-scheme:light;font-family:"Space Grotesk","DM Sans",Arial,sans-serif;color:var(--ink);background:var(--bg)
 }
-body{
-  min-height:100vh;
-  background:
-    radial-gradient(ellipse at 78% -12%,rgba(112,79,201,.18),transparent 34%),
-    radial-gradient(ellipse at 8% 55%,rgba(42,91,151,.10),transparent 32%),
-    #080a12;
-  color:var(--text);
-  font-size:14px;
-}
-body.accent-cyan{--accent:#67e8f9;--accent-soft:#102c37}
-body.accent-blue{--accent:#83a8ff;--accent-soft:#172342}
-body.accent-violet{--accent:#c4a4ff;--accent-soft:#2b2045}
-::selection{background:rgba(167,139,250,.32);color:#fff}
-button,input,select{font:inherit}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Space Grotesk","DM Sans",Arial,sans-serif;font-size:14px}
+button,input,select,textarea{font:inherit}
+button{color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+button:disabled{opacity:.45;cursor:not-allowed}
 [hidden]{display:none!important}
-
-/* Authentication */
-.login-screen{
-  background:
-    radial-gradient(ellipse at 16% 24%,rgba(109,78,196,.2),transparent 38%),
-    radial-gradient(ellipse at 88% 80%,rgba(47,119,160,.14),transparent 38%),
-    #080a12;
-}
-.login-screen:before{
-  position:absolute;inset:0;content:"";pointer-events:none;opacity:.16;
-  background-image:linear-gradient(rgba(180,170,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(180,170,255,.08) 1px,transparent 1px);
-  background-size:54px 54px;mask-image:linear-gradient(90deg,#000,transparent 75%);
-}
-.login-layout{width:min(100%,1160px);grid-template-columns:minmax(0,1fr) minmax(360px,460px);gap:clamp(48px,9vw,140px)}
-.login-promo{max-width:560px}
-.brand-lockup{gap:14px;font-size:14px;letter-spacing:2.5px}
-.brand-glyph{
-  width:50px;height:50px;border:1px solid rgba(190,166,255,.42);border-radius:16px;
-  background:linear-gradient(145deg,#28203f,#111522);color:#d2bdff;
-  box-shadow:0 0 40px rgba(150,112,255,.14),inset 0 1px rgba(255,255,255,.08);
-}
-.brand-lockup small{color:#9c91bc}
-.login-promo>.eyebrow{margin-top:82px;color:#c3aaff}
-.login-promo h1{font-size:clamp(48px,6.3vw,82px);letter-spacing:-5px;line-height:.99}
-.login-promo h1 span{color:#c4a4ff}
-.login-promo .muted-copy{max-width:390px;color:#a7afc5;font-size:15px}
-.login-system-status{color:#9a9ab4}
-.login-panel{
-  padding:clamp(26px,4vw,40px);border:1px solid rgba(174,157,230,.2);border-radius:22px;
-  background:linear-gradient(145deg,rgba(25,29,48,.96),rgba(12,15,27,.96));
-  box-shadow:0 35px 110px rgba(0,0,0,.5),inset 0 1px rgba(255,255,255,.05);
-  backdrop-filter:blur(24px);
-}
-.panel-topline{color:#a39abb}
-.login-panel h2{font-size:29px;letter-spacing:-1.2px}
-.login-panel>.muted-copy{color:#a3abc1}
-.profile-picker{gap:9px}
-.profile-choice{
-  min-height:94px;gap:10px;padding:12px 5px;border:1px solid #30364e;border-radius:13px;
-  background:rgba(8,11,20,.68);color:#b1b7cc;font-size:11px;transition:.2s ease;
-}
-.profile-choice.selected,.profile-choice:hover{
-  border-color:rgba(196,164,255,.8);background:linear-gradient(145deg,rgba(100,74,160,.28),rgba(25,28,48,.9));
-  color:#fff;box-shadow:0 0 0 1px rgba(196,164,255,.12),0 8px 24px rgba(0,0,0,.2);
-}
-.avatar{border-radius:14px;border-color:#66558f;background:linear-gradient(145deg,#40315f,#171a2b);color:#d6c4ff}
-.avatar-e{border-color:#3a7187;background:linear-gradient(145deg,#174b61,#13202e);color:#8de8ff}
-.avatar-j{border-color:#806345;background:linear-gradient(145deg,#62452a,#241a17);color:#ffd49a}
-.avatar-n{border-color:#6e5a98;background:linear-gradient(145deg,#49316f,#1c172b);color:#d8baff}
-.login-panel label,.field-label{color:#b7b2cb}
-.login-panel input,.dialog-input{
-  height:48px;padding:0 14px;border:1px solid #343a55;border-radius:11px;background:#0a0d18;
-  color:#f6f4ff;font-size:13px;transition:border-color .18s,box-shadow .18s;
-}
-.login-panel input:focus,.dialog-input:focus{border-color:#b99bff;box-shadow:0 0 0 4px rgba(185,155,255,.12)}
-.button{
-  min-height:44px;padding:0 17px;border-radius:11px;font:600 10px 'DM Mono',monospace;
-  letter-spacing:.65px;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s;
-}
-.button:hover{transform:translateY(-2px)}
-.button-primary{
-  border-color:#b99bff;background:linear-gradient(115deg,#c4a4ff,#8d79e9);color:#100d1b;
-  box-shadow:0 8px 24px rgba(151,117,235,.2);
-}
-.button-primary:hover{background:linear-gradient(115deg,#d6c2ff,#a38fff);box-shadow:0 10px 30px rgba(151,117,235,.3)}
-.button-secondary{border-color:#414762;background:#1a2032;color:#e1e3f4}
-.button-secondary:hover{border-color:#8d7ac2;background:#242b42}
-.button-danger{border:1px solid #804457;background:#351c2b;color:#ffadbf}
-.full-width{margin-top:20px}
-.login-footnote{border-color:#30354a;color:#8c91aa}
-.login-error{color:#ff9eaf}
-.account-request-link{border-color:#363b55;border-radius:10px;background:#111626;color:#aab0c6}
-.account-request-link span{color:#c4a4ff}
-.account-request-link:hover{border-color:var(--accent)}
-
-/* Main shell and navigation */
-.console-shell{grid-template-columns:260px minmax(0,1fr)}
-.sidebar{
-  z-index:120;padding:28px 18px 18px;border-right:1px solid rgba(158,148,204,.14);
-  background:linear-gradient(180deg,rgba(16,18,31,.97),rgba(10,12,21,.98));
-  box-shadow:12px 0 45px rgba(0,0,0,.12);backdrop-filter:blur(20px);
-}
-.sidebar-brand{margin-bottom:48px;padding:0 10px}
-.sidebar-brand .brand-glyph{width:43px;height:43px;border-radius:13px;font-size:25px}
-.side-label{margin:0 13px 13px;color:#777e9e;font-size:9px;letter-spacing:1.7px}
-.nav-item{
-  position:relative;height:48px;margin:4px 0;padding:0 13px;border-radius:12px;
-  color:#a2a9c1;font-size:12px;transition:background .2s,color .2s,border-color .2s;
-}
-.nav-item:hover{border-color:#353650;background:#1b1e31;color:#fff}
-.nav-item.active{
-  border-color:rgba(184,157,255,.2);
-  background:linear-gradient(100deg,rgba(133,104,211,.25),rgba(80,72,132,.08));
-  color:#d8c5ff;box-shadow:inset 3px 0 #b99bff;
-}
-.nav-symbol{color:#9298b2;font-size:19px}
-.nav-item.active .nav-symbol{color:#c4a4ff}
-.nav-item kbd{color:#8585a2}
-.nav-count{border-color:#4b4569;color:#d0baff}
-.sidebar-rule{margin:25px 10px;border-color:#292d43}
-.sidebar-device{
-  border:1px solid #35324d;border-radius:12px;background:linear-gradient(120deg,#1b1b30,#121522);
-}
-.device-light{background:#91e8d1;box-shadow:0 0 12px #91e8d188}
-.sidebar-device strong{color:#d7d6ef}
-.sidebar-device small{color:#9895b2}
-.sidebar-profile{border:1px solid #30354d;border-radius:13px;background:#141827}
-.sidebar-profile:hover,.top-profile:hover{border-color:#8874b7}
-.profile-copy small{color:#939ab2}
-.main-shell{max-width:1680px;padding:0 clamp(26px,4.5vw,72px)}
-.topbar{height:78px;border-color:rgba(158,148,204,.15)}
-.breadcrumb{color:#9298b1;font-size:9px}
-.breadcrumb strong{color:#e2def3}
-.crumb-slash{color:#746a9b}
-.topbar-actions{gap:11px}
-.connection-status{color:#b4b0cb}
-.live-player-count{
-  min-height:36px;padding:0 12px;border:1px solid #343953;border-radius:999px;
-  background:rgba(24,29,46,.8);color:#b7bdd0;font-size:8px;
-}
-.live-player-count .status-light{background:#8de5c8;box-shadow:0 0 12px #8de5c888}
-.live-player-count strong{color:#a9f2d9}
-.icon-button{
-  width:39px;height:39px;border:1px solid #343951;border-radius:12px;
-  background:#171c2c;color:#c3c7dc;transition:.2s ease;
-}
-.icon-button:hover{border-color:#a98bea;background:#24203b;color:#e1ceff}
-.top-chat-button{min-width:58px;border-radius:12px;color:#d3bdff}
-.top-chat-button:hover{color:#fff}
-.top-profile{height:42px;padding:0 12px;border:1px solid #343951;border-radius:13px;background:#171c2c;color:#e5e4f2}
-.top-profile .avatar{border-radius:9px}
-.welcome-row{padding:42px 0 28px}
-.welcome-row .eyebrow{color:#bba9e6}
-.welcome-row h1{font-size:clamp(30px,3.3vw,46px);letter-spacing:-2px}
-.welcome-row h1 span:first-child{color:#d3bdff}
-.welcome-row .muted-copy{color:#9da6c0;font-size:13px}
-.welcome-meta{
-  padding:14px 17px;border:1px solid #34364f;border-radius:14px;
-  background:linear-gradient(145deg,rgba(28,30,49,.9),rgba(17,20,33,.9));
-}
-.meta-label{color:#8e93b0}
-.welcome-meta strong{font-size:10px}
-.green-text{color:#a9efd7!important}
-
-/* Featured game banner */
-.hero-card{
-  min-height:390px;border:1px solid rgba(191,167,255,.27);border-radius:24px;
-  background:#111528;box-shadow:0 28px 80px rgba(0,0,0,.28);
-}
-.hero-art{
-  background:
-    radial-gradient(ellipse at 75% 38%,rgba(172,132,255,.48),transparent 22%),
-    radial-gradient(ellipse at 88% 75%,rgba(67,157,187,.2),transparent 28%),
-    linear-gradient(115deg,#111627 0%,#1c1a36 48%,#111a2b 100%);
-}
-.hero-grid{
-  opacity:.25;background-image:linear-gradient(rgba(203,185,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(203,185,255,.16) 1px,transparent 1px);
-  background-size:44px 44px;mask-image:linear-gradient(90deg,transparent,#000 45%);
-}
-.hero-glow{right:15%;top:5%;width:330px;height:330px;background:rgba(168,139,250,.22);filter:blur(35px)}
-.hero-moon{
-  right:21%;top:13%;width:120px;height:120px;background:linear-gradient(145deg,#f0e8ff,#a78bfa);
-  box-shadow:0 0 90px rgba(182,151,255,.55);
-}
-.hero-terrain{background:#28264a}
-.terrain-front{background:#151d35}
-.hero-cube{border-color:#d7c5ff80;background:linear-gradient(135deg,#d4c0ff44,#18213aaa);box-shadow:0 0 28px #b99bff30}
-.hero-vertical{color:#e2d5ff55}
-.hero-copy{width:min(660px,75%);padding:42px clamp(26px,4.5vw,58px)}
-.pill{border:1px solid #ffffff2b;border-radius:999px;background:#101426b8;color:#e1d9f5}
-.pill-live{border-color:#9c80d9;background:#29213f;color:#dfccff}
-.pill-live span{background:#c7aaff}
-.hero-kicker{color:#c4b2e9}
-.hero-copy h2{font-size:clamp(42px,5.2vw,72px);letter-spacing:-4px}
-.hero-copy h2 span{color:#c7aaff}
-.hero-description{color:#c0bfd4;font-size:13px;line-height:1.85}
-.hero-specs{border-color:#ffffff25}
-.hero-specs small{color:#a39cbe}
-.hero-specs strong{color:#f0edff}
-.hero-specs .green-text{color:#a9efd7!important}
-
-/* Sections, recent games and game catalogue */
+::selection{background:var(--accent);color:white}
+a{color:var(--accent)}
+.eyebrow,.panel-topline,.meta-label,.side-label,.login-panel label,.field-label,.login-footnote,.login-system-status,.breadcrumb,.connection-status,.live-player-count,.nav-item kbd,.sidebar-device small,.art-chip,.art-foot,.game-meta,.hero-kicker,.hero-specs small,.hero-specs strong,.filter-button,.search-field kbd,.text-button,.chat-time,.community-timestamp{font-family:"IBM Plex Mono",monospace;letter-spacing:.045em}
+.eyebrow{margin:0 0 10px;color:var(--accent);font-size:10px;font-weight:600;text-transform:uppercase}
+.muted-copy{color:var(--muted);font-size:13px;line-height:1.7}
+.accent-dot{color:var(--accent)}
+.green-text{color:var(--good)!important}
+.status-light,.device-light{display:inline-block;width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:var(--good);box-shadow:none}
+.button{display:inline-flex;align-items:center;justify-content:space-between;gap:15px;min-height:45px;padding:0 17px;border:1px solid var(--ink);border-radius:2px;background:var(--ink);color:white;font:600 10px "IBM Plex Mono",monospace;letter-spacing:.045em;text-decoration:none;cursor:pointer;transition:background .16s,color .16s,border-color .16s,transform .16s}
+.button:hover{transform:translateY(-2px);background:var(--accent);border-color:var(--accent);color:#fff}
+.button-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.button-primary:hover{background:#2346c1;border-color:#2346c1}
+.button-secondary{background:transparent;border-color:rgba(255,255,255,.55);color:white}
+.button-secondary:hover{background:white;border-color:white;color:var(--ink)}
+.button-danger{background:#fff4f3;border-color:#e3b8b9;color:var(--danger)}
+.button-card{width:100%;margin-top:14px;background:transparent;border-color:var(--line);color:var(--ink)}
+.button-card:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.full-width{width:100%;margin-top:18px}
+.text-button{padding:8px 0;border:0;background:transparent;color:var(--accent);font-size:9px;font-weight:600;cursor:pointer}
+.text-button:hover{text-decoration:underline}
+.empty-state{grid-column:1/-1;margin:0;padding:24px;border:1px dashed #b9b5ab;background:#f8f6f0;color:var(--muted);font-size:12px}
+.login-screen{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;overflow:auto;padding:clamp(18px,4vw,60px);background:#e9e6dd}
+.login-screen:before{content:"";position:fixed;inset:0 52% 0 0;background:var(--accent)}
+.login-layout{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(340px,.75fr);align-items:center;gap:clamp(35px,8vw,125px);width:min(100%,1120px);padding:clamp(15px,4vw,45px)}
+.login-promo{max-width:520px;color:white}
+.brand-lockup{display:flex;align-items:center;gap:13px;color:inherit;font-size:15px;font-weight:800;letter-spacing:.12em}
+.brand-lockup>span:last-child{display:block}
+.brand-lockup small{display:block;margin-top:5px;color:currentColor;opacity:.65;font:9px "IBM Plex Mono",monospace;letter-spacing:.14em}
+.brand-glyph{display:grid;place-items:center;width:48px;height:48px;border:2px solid currentColor;border-radius:2px;background:transparent;color:inherit;font-size:27px;font-weight:800;letter-spacing:-4px;padding-right:4px}
+.login-promo>.eyebrow{margin-top:clamp(65px,10vh,115px);color:#dfe5ff}
+.login-promo h1{max-width:530px;margin:0;font-size:clamp(48px,7vw,88px);line-height:.98;letter-spacing:-.075em;font-weight:700}
+.login-promo h1 span{color:#f5c47d}
+.login-promo .muted-copy{max-width:350px;margin-top:22px;color:#e0e5ff;font-size:15px}
+.login-system-status{display:flex;align-items:center;gap:10px;margin-top:clamp(55px,9vh,100px);color:#e0e5ff;font-size:9px}
+.login-system-status .status-light{background:#a8efbd}
+.login-system-status>span:last-child{margin-left:auto}
+.login-panel{padding:clamp(24px,4vw,42px);border:1px solid var(--line);border-radius:2px;background:var(--surface);box-shadow:var(--shadow)}
+.panel-topline{display:flex;justify-content:space-between;color:#85847e;font-size:9px;font-weight:600}
+.login-panel h2{margin:26px 0 7px;font-size:30px;letter-spacing:-.055em}
+.login-panel>.muted-copy{margin:0 0 24px}
+.profile-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:20px 0 26px}
+.profile-choice{display:flex;align-items:center;flex-direction:column;gap:9px;min-width:0;padding:12px 3px;border:1px solid var(--line);border-radius:2px;background:#f7f5ef;color:var(--muted);font-size:10px;cursor:pointer}
+.profile-choice.selected,.profile-choice:hover{border-color:var(--accent);background:#e9edff;color:var(--ink)}
+.avatar{display:grid;place-items:center;flex:0 0 auto;width:40px;height:40px;border:0;border-radius:2px;background:var(--accent);color:#fff;font-size:17px;font-weight:700;overflow:hidden}
+.avatar-e{background:#d77d35;color:#fff}.avatar-j{background:#287b61;color:#fff}.avatar-n{background:#7555aa;color:#fff}
+.login-panel label,.field-label{display:block;margin:16px 0 7px;color:#696b70;font-size:9px;font-weight:600}
+.login-panel input,.dialog-input{display:block;width:100%;height:46px;padding:0 13px;border:1px solid #cbc7bd;border-radius:2px;outline:none;background:#fff;color:var(--ink);font-size:13px}
+.login-panel input:focus,.dialog-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #3157dc18}
+.login-error{min-height:18px;margin:11px 0 0;color:var(--danger);font-size:11px}
+.login-footnote{margin:20px 0 0;padding-top:15px;border-top:1px solid var(--line);color:#85847e;font-size:8px}
+.account-request-link{display:block;margin-top:18px;padding:0;border:0;background:transparent;color:var(--muted);font:600 9px "IBM Plex Mono",monospace;text-align:left;cursor:pointer}
+.account-request-link span{color:var(--accent)}
+.field-help{color:var(--muted);font-size:11px;line-height:1.6}
+.login-orbit{display:none}
+.console-shell{display:block;min-height:100vh}
+.sidebar{position:sticky;z-index:50;top:0;display:flex;align-items:center;flex-direction:row;gap:clamp(12px,2vw,28px);width:100%;height:76px;min-height:0;padding:0 clamp(18px,4vw,58px);border:0;border-bottom:1px solid var(--line);background:var(--surface)}
+.sidebar-brand{width:auto;margin:0 auto 0 0;padding:0;border:0;background:transparent;color:var(--ink);text-align:left;cursor:pointer;white-space:nowrap}
+.sidebar-brand .brand-glyph{width:37px;height:37px;background:var(--ink);color:white;font-size:23px}
+.sidebar-brand small{color:var(--muted)}
+.side-label,.sidebar-rule,.sidebar-spacer,.sidebar-device{display:none!important}
+.nav-item{position:relative;display:flex;align-items:center;gap:8px;width:auto;height:42px;margin:0;padding:0 11px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:#686b70;text-align:left;font-size:11px;font-weight:600;white-space:nowrap;cursor:pointer;transition:color .16s,border-color .16s}
+.nav-item:hover{background:transparent;color:var(--ink)}
+.nav-item.active{border-bottom-color:var(--accent);background:transparent;color:var(--accent)}
+.nav-symbol{display:grid;place-items:center;width:auto;color:inherit;font-size:16px}
+.nav-item.active .nav-symbol{color:var(--accent)}
+.nav-item kbd{display:none}
+.nav-count{display:grid;place-items:center;width:18px;height:18px;margin-left:2px;border:0;border-radius:50%;background:#e9edff;color:var(--accent);font:9px "IBM Plex Mono",monospace}
+.sidebar-profile{display:flex;align-items:center;gap:9px;width:auto;margin-left:8px;padding:6px 0 6px 13px;border:0;border-left:1px solid var(--line);border-radius:0;background:transparent;text-align:left;cursor:pointer}
+.sidebar-profile:hover,.top-profile:hover{border-color:var(--line)}
+.sidebar-profile .avatar{width:34px;height:34px}
+.profile-copy{flex:1;min-width:0}
+.profile-copy strong,.profile-copy small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile-copy strong{font-size:11px}.profile-copy small{margin-top:3px;color:var(--muted);font:8px "IBM Plex Mono",monospace}
+.profile-more{color:var(--muted)}
+.main-shell{width:min(100%,1500px);min-width:0;margin:0 auto;padding:0 clamp(18px,4vw,58px) 70px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:62px;border-bottom:1px solid var(--line)}
+.breadcrumb{display:flex;align-items:center;gap:10px;color:#8a8983;font-size:9px;font-weight:500}
+.breadcrumb strong{color:var(--ink);font-weight:700}
+.crumb-slash{color:#b2afa6}
+.topbar-actions{display:flex;align-items:center;gap:9px}
+.connection-status{display:flex;align-items:center;gap:8px;margin-right:9px;color:var(--good);font-size:8px;font-weight:600}
+.live-player-count{display:flex;align-items:center;gap:7px;margin-right:7px;color:var(--muted);font-size:8px}
+.live-player-count strong{color:var(--ink);font-size:12px}
+.icon-button{position:relative;display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--ink);font-size:15px;cursor:pointer}
+.icon-button:hover{border-color:var(--accent);background:#e9edff;color:var(--accent)}
+.top-chat-button{width:auto;padding:0 11px;font:600 9px "IBM Plex Mono",monospace}
+.top-profile{display:flex;align-items:center;gap:8px;height:38px;padding:0 9px;border:1px solid var(--line);border-radius:2px;background:var(--surface);font-size:10px;cursor:pointer}
+.top-profile .avatar{width:25px;height:25px;font-size:11px}
+.top-profile>span:last-child{color:var(--muted)}
+.welcome-row{display:flex;justify-content:space-between;align-items:flex-end;gap:25px;padding:42px 0 28px}
+.welcome-row .eyebrow{display:flex;align-items:center;gap:9px}
+.welcome-row h1{max-width:760px;margin:0;font-size:clamp(30px,4.3vw,56px);font-weight:700;letter-spacing:-.07em;line-height:1.04}
+.welcome-row h1 span:first-child{color:var(--accent)}
+.welcome-row .muted-copy{margin:12px 0 0;font-size:13px}
+.welcome-meta{display:grid;grid-template-columns:auto auto;gap:7px 15px;align-items:center;padding:12px 0 12px 18px;border-left:2px solid var(--accent);background:transparent}
+.meta-label{color:#8a8983;font-size:8px}
+.welcome-meta strong{font:600 10px "IBM Plex Mono",monospace;text-align:right}
+.hero-card{position:relative;isolation:isolate;display:flex;align-items:center;min-height:365px;overflow:hidden;border:0;border-radius:2px;background:var(--accent);box-shadow:none}
+.hero-art{position:absolute;z-index:-1;inset:0;overflow:hidden;background:linear-gradient(105deg,#3157dc 0%,#3157dc 48%,#203fae 100%)}
+.hero-grid{position:absolute;inset:0;opacity:.12;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(90deg,transparent,#000)}
+.hero-glow,.hero-moon,.hero-terrain,.hero-cube{display:none}
+.hero-vertical{position:absolute;right:4%;top:13%;writing-mode:vertical-rl;color:#ffffff75;font:10px "IBM Plex Mono",monospace;letter-spacing:4px}
+.hero-copy{width:min(650px,72%);padding:clamp(27px,5vw,60px);color:white}
+.hero-badges{display:flex;flex-wrap:wrap;gap:7px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:7px 9px;border:1px solid #ffffff70;border-radius:2px;background:transparent;color:#fff;font:8px "IBM Plex Mono",monospace;letter-spacing:.06em}
+.pill-live{border-color:#ffffff;background:white;color:var(--accent)}
+.pill-live span{width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.hero-kicker{margin:30px 0 8px;color:#e0e7ff;font-size:9px;font-weight:600}
+.hero-copy h2{margin:0;font-size:clamp(42px,6vw,78px);line-height:.92;letter-spacing:-.075em;font-weight:700}
+.hero-copy h2 span{color:#f5c47d}
+.hero-description{max-width:410px;margin:17px 0 23px;color:#e6eaff;font-size:13px;line-height:1.7}
+.hero-actions{display:flex;flex-wrap:wrap;gap:9px}
+.hero-actions .button{min-width:160px}
+.play-triangle{font-size:11px}
+.hero-specs{display:flex;gap:28px;margin-top:27px;padding-top:16px;border-top:1px solid #ffffff45}
+.hero-specs span{display:grid;gap:5px}
+.hero-specs small{color:#d2dcff;font-size:8px}
+.hero-specs strong{color:white;font-size:9px}
 .continue-section,.library-section{margin-top:48px}
-.section-head{margin-bottom:20px}
-.section-head h2{font-size:clamp(24px,2.5vw,32px);letter-spacing:-1.4px}
-.section-head .eyebrow{color:#b8a5e5}
-.section-head .muted-copy{color:#9ca5be}
-.text-button{color:#c5a9ff}
-.recent-grid{gap:12px}
-.recent-game{
-  padding:14px;border:1px solid #30364e;border-radius:14px;
-  background:linear-gradient(125deg,#191e31,#111624);transition:.2s ease;
-}
-.recent-game:hover{border-color:#a98bea;box-shadow:0 12px 28px #0003}
-.recent-art{border-color:#5a4b7e;border-radius:11px;background:radial-gradient(circle at 50% 35%,#55417e,#171a2d 75%);color:#e0ccff}
-.recent-copy strong{color:#f1efff;font-size:11px}
-.recent-copy small{color:#9da5bd}
-.empty-state{border-color:#353a52;border-radius:12px;color:#9ba3ba}
-.library-counter{border-color:#343951;border-radius:13px;background:#171c2c}
-.library-counter strong{color:#e8ddff}
-.library-counter span{color:#a4a8c0}
-.store-toolbar{gap:14px;margin-bottom:20px}
-.search-field{
-  height:46px;border:1px solid #343951;border-radius:13px;background:#111626;
-}
-.search-field>span{color:#c4a4ff}
-.search-field input{color:#f5f2ff;font-size:12px}
-.search-field input::placeholder{color:#818aa5}
-.search-field kbd{color:#9299b1}
-.filter-group{gap:7px}
-.filter-button{
-  height:39px;padding:0 15px;border:1px solid #343951;border-radius:11px;
-  background:#151a2a;color:#a8aec4;font-size:8px;
-}
-.filter-button:hover,.filter-button.active{border-color:#8d76c5;background:#29213f;color:#ddcaff}
-.library-grid,.extra-versions .library-grid{gap:17px}
-.game-card{
-  border:1px solid #30364e;border-radius:17px;
-  background:linear-gradient(180deg,#191e30,#111624);
-  box-shadow:0 12px 35px rgba(0,0,0,.12);transition:transform .22s,border-color .22s,box-shadow .22s;
-}
-.game-card:hover{transform:translateY(-5px);border-color:#8770bc;box-shadow:0 22px 45px rgba(0,0,0,.3)}
-.game-art{height:clamp(165px,16vw,225px);border-color:#30364e}
-.game-art:after{background:linear-gradient(180deg,transparent 42%,rgba(8,10,18,.78))}
-.art-chip{border:1px solid #ffffff32;border-radius:999px;background:rgba(12,15,28,.72);color:#e1d9f5}
-.art-foot{color:#c0bad6}
-.art-title{color:#f4edff;text-shadow:0 8px 35px #000a}
-.art-title span{color:#d1baff}
-.art-eagler{background:radial-gradient(ellipse at 56% 32%,#62508c,#2b2949 48%,#101726 82%)}
-.voxel{border-color:#dfcbff88;background:linear-gradient(135deg,#c6a8ff55,#1c2039)}
-.art-neon{background:radial-gradient(ellipse at 50% 50%,#59346f,#241b43 48%,#101726 82%)}
-.neon-ring{border-color:#c4a4ff;box-shadow:0 0 40px #9d75ff75,inset 0 0 35px #9d75ff30}
-.neon-title{color:#f5eaff;text-shadow:0 0 26px #a980ff}
-.art-android{background:radial-gradient(ellipse at 50% 45%,#175d6c,#142b42 56%,#101726)}
-.art-android .art-title{color:#9ff4ec}
-.android-orbit{border-color:#67e8f988}
-.art-xbox{background:radial-gradient(ellipse at 50% 40%,#334c69,#17243a 60%,#101726)}
-.xbox-ring{border-color:#8de5c8;color:#a9efd7;box-shadow:0 0 28px #78e8c030}
-.art-ssf2{background:radial-gradient(ellipse at 50% 44%,rgba(0,214,255,.2),transparent 42%),linear-gradient(135deg,#17233d,#101321 58%,#20264a)}
-.art-ssf2:before{border-color:rgba(139,208,255,.35)}
-.art-ssf2:after{border-color:rgba(255,255,255,.2)}
-.ssf2-emblem{text-shadow:0 0 24px rgba(0,214,255,.5)}
-.ssf2-emblem span{color:#67e8f9}
-.game-info{padding:16px}
-.game-meta{color:#a5b2cb;font-size:8px}
-.available-dot{color:#a9efd7}
-.lab-dot{color:#79d9e8}
-.favorite-toggle{width:32px;height:32px;border:1px solid #3a4059;border-radius:10px;background:#111626;color:#a8aec4}
-.favorite-toggle:hover,.favorite-toggle.is-favorite{border-color:#b99bff;background:#29213f;color:#e0ccff}
-.game-info h3{margin:10px 0 6px;color:#f1efff;font-size:14px}
-.game-info p{min-height:54px;color:#a4adc4;font-size:11px;line-height:1.7}
-.button-card{min-height:40px;margin-top:15px;border-color:#414762;border-radius:10px;background:#1a2032;color:#e4e3f3;font-size:9px}
-.button-card span{color:#c6aaff}
-.button-card:hover{border-color:#a78bfa;background:#2a2142;color:#fff}
-.no-games{border-color:#3b4059;border-radius:15px;color:#aab1c7}
-.no-games strong{color:#f5f1ff}
-.console-footer{margin-top:60px;border-color:#2a3046;color:#858da8}
-.footer-logo{border-color:#62518d;border-radius:9px;color:#d0b8ff}
-.console-footer>span:last-child{color:#c7b8e6}
-
-/* Fullscreen game shell */
-.game-screen{background:#070911}
-.game-topbar{
-  height:60px;flex-basis:60px;padding:0 22px;border-color:#2b3048;
-  background:rgba(15,18,31,.96);backdrop-filter:blur(18px);
-}
-.game-exit{color:#d0b8ff}
-.game-now{color:#d8d9ed}
-.game-actions .icon-button{width:36px;height:36px}
-.game-container{background:#03050a}
-.game-loader{background:radial-gradient(ellipse at 50% 45%,#1d1b36,#070911 68%)}
-.loader-mark{color:#c4a4ff}
-.loader-track{background:#36304c}
-.loader-track span{background:#c4a4ff}
-.game-loader p{color:#b2a7d0}
-
-/* Dialogs, settings and profile menu */
-.dialog-backdrop{background:rgba(4,5,12,.78);backdrop-filter:blur(18px)}
-.dialog-panel{
-  border:1px solid rgba(185,164,242,.25);border-radius:20px;
-  background:linear-gradient(145deg,#1b2033,#101421);
-  box-shadow:0 35px 110px rgba(0,0,0,.65),inset 0 1px rgba(255,255,255,.04);
-}
-.dialog-head h2{font-size:30px;letter-spacing:-1.4px}
-.dialog-close{width:38px;height:38px;border:1px solid #424761;border-radius:11px;background:#171d2e;color:#d7d5e9}
-.dialog-close:hover{border-color:#b99bff;color:#e3d1ff}
-.settings-tabs{border-color:#343951}
-.settings-tab{border-radius:9px;color:#a4abc2}
-.settings-tab.active,.settings-tab:hover{border-color:#6f5d9e;background:#29213f;color:#d8c4ff}
-.setting-row{border-color:#30364c}
-.setting-row strong{color:#f0efff}
-.setting-row small{color:#9da6bf}
-.setting-row select{border-color:#424761;border-radius:9px;background:#111626;color:#f0edff}
-.setting-row input[type=checkbox]{accent-color:#b99bff}
-.profile-edit-preview{border-color:#383e56;border-radius:13px;background:#13192a}
-.profile-edit-preview small{color:#a3abc1}
-.avatar-options button{border-color:#3b415a;border-radius:10px;background:#111626}
-.avatar-options button:hover,.avatar-options button.selected{border-color:#b99bff;background:#29213f;box-shadow:inset 0 0 0 1px #b99bff}
-.field-help{color:#a1a9c0}
-.settings-feedback{color:#c8b2ff}
-.dialog-foot{border-color:#30364c}
-.dialog-foot>span{color:#9ca3ba}
-.system-info-row{border-color:#30364c}
-.system-info-row span{color:#9ca5bd}
-.system-info-row strong{color:#f0efff}
-.friends-list{border-color:#30364c}
-.friend-entry{border-color:#30364c}
-.friend-entry strong{color:#f1efff}
-.friend-entry small{color:#9ca5bd}
-.friend-status{color:#a0a8c0}
-.friend-local{color:#a9efd7}
-.friend-note{border-color:#4a4167;border-radius:10px;background:#211d35;color:#c1b4df}
-.profile-menu{
-  top:70px;right:24px;width:220px;padding:8px;border:1px solid #41445e;border-radius:14px;
-  background:#171c2d;box-shadow:0 20px 55px #000a;backdrop-filter:blur(18px);
-}
-.profile-menu button{border-radius:8px;color:#d3d5e8}
-.profile-menu button:hover{background:#2a2142;color:#dfccff}
-
-/* Community, presence, messages and calling */
-.live-player-count{border-color:#3b4059;background:#171c2d}
-.community-dialog-panel{width:min(100%,820px)}
-.community-status-row{color:#a6aec4}
-.community-online-count{color:#a4abc2}
-.community-online-count strong{color:#a9efd7}
-.community-online-panel{
-  margin:12px 0 14px;padding:13px;border:1px solid #353b55;border-radius:14px;
-  background:rgba(13,17,30,.8);
-}
-.community-section-label{color:#c4b1e9}
-.community-online-users{gap:8px;max-height:170px}
-.community-online-player,.community-incoming-call{
-  padding:10px 12px;border:1px solid #343a53;border-radius:11px;background:#171d2e;
-}
-.community-online-player>strong,.community-incoming-call strong{color:#f1efff;font-size:11px}
-.community-online-activity{color:#a0a9c1}
-.community-call-actions{gap:7px}
-.community-call-button{border-radius:9px}
-.community-incoming-call{border-color:#6b568f;background:#211d36}
-.community-incoming-call small{color:#d3bdff}
-.community-call-panel{
-  margin:12px 0;padding:14px;border:1px solid #65538d;border-radius:15px;
-  background:linear-gradient(145deg,#171c2d,#111625);
-}
-.community-call-heading strong{color:#d0b8ff}
-.community-call-heading span{color:#b0b7cc}
-.community-call-media{min-height:120px;border-radius:11px;background:#050710}
-#community-remote-video{max-height:380px}
-#community-local-video{border-color:#b99bff;border-radius:10px}
-.community-call-controls .button{border-radius:10px}
-.community-messages{
-  gap:10px;max-height:min(48vh,470px);min-height:210px;padding:14px;
-  border:1px solid #343a53;border-radius:14px;background:#0c1120;
-}
-.community-message{padding:12px 13px;border:1px solid #30374f;border-radius:12px;background:#171d2d}
-.community-message-meta strong{color:#f1efff;font-size:11px}
-.community-message-meta time{color:#959db6}
-.community-message p{color:#c1c7d9;font-size:12px;line-height:1.65}
-.community-empty{color:#969fba}
-.community-chat-form{gap:9px;margin-top:12px}
-.community-chat-form input{
-  height:46px;padding:0 14px;border:1px solid #3a405a;border-radius:12px;
-  background:#0d1220;color:#f5f2ff;font-size:12px;
-}
-.community-chat-form input:focus{border-color:#b99bff;box-shadow:0 0 0 3px rgba(185,155,255,.12)}
-.community-footnote{color:#969fba;font-size:10px}
-.chat-unread-badge{background:#c4a4ff;color:#120e20}
-.top-chat-button .chat-unread-badge{box-shadow:0 0 0 2px #171c2d}
-.chat-notification-stack{top:84px;right:22px;width:min(360px,calc(100vw - 32px))}
-.chat-notification-toast{
-  padding:15px 17px;border:1px solid #6c5a92;border-left:3px solid #c4a4ff;
-  border-radius:13px;background:#1a1d31;color:#f1efff;box-shadow:0 16px 40px #0009;
-}
-.chat-notification-toast span{color:#b8bfd2}
-.account-request-panel{width:min(100%,460px)}
-.account-request-panel label{color:#b7b2cb}
-.account-request-panel .dialog-input{height:46px;border-radius:10px;background:#0a0d18;color:#f6f4ff}
-.account-request-panel .field-help{color:#a1a9c0}
-.account-request-panel .login-error{color:#c6aaff}
-
-/* Larger screens */
-@media(min-width:1500px){
-  .main-shell{padding-right:76px;padding-left:76px}
-  .hero-card{min-height:420px}
-  .library-grid,.extra-versions .library-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-}
-/* Tablet navigation */
-@media(max-width:1250px){
-  .console-shell{grid-template-columns:230px minmax(0,1fr)}
-  .library-grid,.extra-versions .library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .main-shell{padding-right:28px;padding-left:28px}
-}
-/* Compact tablet */
-@media(max-width:850px){
-  .console-shell{grid-template-columns:76px minmax(0,1fr)}
-  .sidebar{align-items:center;padding:18px 8px 12px}
-  .sidebar-brand{justify-content:center;margin-bottom:36px;padding:0}
-  .sidebar-brand>span:last-child,.side-label,.nav-item>span:not(.nav-symbol),.nav-item kbd,.sidebar-rule,.sidebar-device,.sidebar-profile .profile-copy,.sidebar-profile .profile-more{display:none}
-  .nav-item{justify-content:center;width:50px;padding:0}
-  .nav-symbol{font-size:21px}
-  .sidebar-profile{justify-content:center;padding:7px 0}
-  .sidebar-profile .avatar{width:38px;height:38px}
-  .main-shell{padding:0 22px}
-  .welcome-row{align-items:flex-start;flex-direction:column}
-  .welcome-meta{grid-template-columns:auto auto}
-  .hero-copy{width:84%}
-  .hero-vertical{display:none}
-  .login-layout{gap:38px}
-  .login-promo h1{font-size:48px}
-  .login-system-status{margin-top:36px}
-  .live-player-count{gap:6px;padding:0 8px;font-size:7px}
-  .live-player-count strong{font-size:11px}
-  .top-chat-button{min-width:42px;padding:0 8px}
-}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:18px}
+.section-head h2{margin:0;font-size:clamp(24px,3vw,36px);letter-spacing:-.065em}
+.section-head .eyebrow{margin-bottom:7px}
+.recent-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.recent-game{display:flex;align-items:center;gap:12px;min-width:0;padding:13px;border:1px solid var(--line);border-radius:2px;background:var(--surface);text-align:left;cursor:pointer;transition:border-color .16s,transform .16s}
+.recent-game:hover{border-color:var(--accent);transform:translateY(-2px)}
+.recent-art{display:grid;place-items:center;flex:0 0 48px;height:48px;border:0;border-radius:2px;background:var(--ink);color:white;font:12px "IBM Plex Mono",monospace}
+.recent-copy{min-width:0}
+.recent-copy strong,.recent-copy small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.recent-copy strong{font-size:11px}.recent-copy small{margin-top:5px;color:var(--muted);font:8px "IBM Plex Mono",monospace}
+.library-head{margin-bottom:22px}
+.library-head .muted-copy{margin:8px 0 0;font-size:12px}
+.library-counter{display:flex;align-items:center;gap:12px;padding:8px 0 8px 15px;border-left:2px solid var(--accent);background:transparent}
+.library-counter strong{font-size:34px;letter-spacing:-.07em}.library-counter span{color:var(--muted);font:8px "IBM Plex Mono",monospace;line-height:1.6}
+.store-toolbar{display:flex;align-items:center;gap:12px;margin-bottom:17px}
+.search-field{display:flex;align-items:center;gap:10px;flex:1;min-width:120px;height:44px;padding:0 13px;border:1px solid var(--line);border-radius:2px;background:var(--surface)}
+.search-field>span{color:var(--accent);font-size:20px}
+.search-field input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:12px}
+.search-field input::placeholder{color:#99978f}
+.search-field kbd{color:#99978f;font-size:8px}
+.filter-group{display:flex;gap:5px}
+.filter-button{height:38px;padding:0 13px;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--muted);font-size:8px;font-weight:600;cursor:pointer}
+.filter-button:hover,.filter-button.active{border-color:var(--ink);background:var(--ink);color:white}
+.library-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.game-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:2px;background:var(--surface);transition:transform .18s,border-color .18s,box-shadow .18s}
+.game-card:hover{transform:translateY(-3px);border-color:#aaa69b;box-shadow:var(--shadow)}
+.game-card[hidden]{display:none!important}
+.game-art{position:relative;display:flex;align-items:center;justify-content:center;height:clamp(155px,17vw,235px);overflow:hidden;border:0;border-bottom:1px solid var(--line);background:#202b42}
+.game-art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#11182780)}
+.art-chip,.art-foot{position:absolute;z-index:2;left:14px;color:#fff;font-size:8px;font-weight:500}
+.art-chip{top:14px;padding:6px 8px;border:1px solid #ffffff65;border-radius:1px;background:#10182780}
+.art-foot{right:12px;bottom:12px;left:14px;color:#ffffffb8}
+.art-title{position:relative;z-index:1;color:#fff;font-size:clamp(48px,5vw,76px);font-weight:700;letter-spacing:-.08em;text-shadow:none}
+.art-title span{color:#f5c47d}
+.art-eagler{background:linear-gradient(140deg,#4c6d50,#263d35 55%,#15242b)}
+.art-eagler .art-title{font-size:clamp(55px,6vw,86px)}
+.voxel{position:absolute;z-index:1;width:42px;height:42px;border:1px solid #ffffff70;background:#d8e7a8;transform:rotate(30deg) skew(-8deg)}
+.voxel-a{left:15%;bottom:20%}.voxel-b{right:15%;bottom:25%;width:28px;height:28px}.voxel-c{right:27%;top:30%;width:20px;height:20px}
+.art-ssf2{background:linear-gradient(140deg,#d34e35,#7f202c 60%,#321c31)}
+.ssf2-emblem{position:relative;z-index:1;color:#fff;font-size:clamp(48px,6vw,82px);font-weight:800;letter-spacing:-.1em}
+.ssf2-emblem span{color:#f8c35e}
+.art-neon{background:linear-gradient(140deg,#ed9a43,#b54c35 58%,#45263a)}
+.neon-ring{position:absolute;width:135px;height:135px;border:3px solid #f9d4a0;border-radius:50%;box-shadow:none;transform:rotateX(62deg) rotate(-20deg)}
+.neon-title{font-size:clamp(36px,4.5vw,58px);line-height:.92;color:white;text-shadow:none}
+.art-android{background:linear-gradient(140deg,#3b9d91,#1c565e 58%,#172f40)}
+.art-android .art-title{color:#fff}
+.android-orbit{position:absolute;width:125px;height:125px;border:2px solid #c8f1df;border-radius:50%;transform:rotateX(64deg) rotate(-28deg);box-shadow:none}
+.lab-title{font-size:clamp(27px,3.4vw,43px);letter-spacing:-.06em;line-height:1.05}
+.art-xbox{background:linear-gradient(140deg,#7d9d43,#3c623d 58%,#183a35)}
+.xbox-ring{position:absolute;display:grid;place-items:center;width:105px;height:105px;border:3px solid #e8f2c9;border-radius:50%;color:#fff;font-size:48px;font-weight:700;box-shadow:none}
+.game-info{padding:17px}
+.game-meta{display:flex;align-items:center;justify-content:space-between;gap:5px;color:var(--muted);font-size:8px;font-weight:600}
+.available-dot{color:var(--good)}.lab-dot{color:#277c83}
+.favorite-toggle{display:grid;place-items:center;width:29px;height:29px;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--muted);font-size:17px;cursor:pointer}
+.favorite-toggle:hover,.favorite-toggle.active{border-color:var(--accent);color:var(--accent)}
+.game-info h3{margin:12px 0 6px;font-size:17px;letter-spacing:-.04em}
+.game-info p{min-height:40px;margin:0;color:var(--muted);font-size:11px;line-height:1.65}
+.extra-versions{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+/* Secondary screens, dialogs, profile, settings, friends and community */
+.view-section,.content-view{min-width:0}
+#game-view.game-screen{position:fixed;z-index:8000;inset:0;display:flex;flex-direction:column;background:#10131a;color:#fff}
+.game-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:58px;flex:0 0 58px;padding:0 20px;border-bottom:1px solid #343944;background:#171b24}
+.game-exit,.game-actions .button{min-height:34px;padding:0 12px;border:1px solid #444b59;border-radius:2px;background:transparent;color:#fff;font:9px "IBM Plex Mono",monospace;cursor:pointer}
+.game-exit:hover,.game-actions .button:hover{border-color:#8ea5ff;background:#252d42}
+.game-now{display:flex;align-items:center;gap:8px;color:#aeb5c2;font:9px "IBM Plex Mono",monospace}
+.game-now strong{color:white}
+.game-actions{display:flex;align-items:center;gap:7px}
+#game-container{position:relative;flex:1;min-height:0;background:#080a0e}
+#game-frame{display:block;width:100%;height:100%;border:0;background:#080a0e}
+#game-loader{position:absolute;inset:0;display:grid;place-content:center;gap:12px;background:#10131a;color:white;text-align:center}
+#game-loader[hidden]{display:none}
+#loader-text{color:#c5cad3;font:11px "IBM Plex Mono",monospace}
+.dialog-backdrop,.modal-backdrop{position:fixed;z-index:7000;inset:0;display:grid;place-items:center;padding:18px;background:#11182799;backdrop-filter:blur(3px)}
+.dialog-panel,.modal-panel,.community-dialog-panel{width:min(100%,560px);max-height:min(88vh,850px);overflow:auto;padding:25px;border:1px solid var(--line);border-radius:2px;background:var(--surface);color:var(--ink);box-shadow:0 25px 80px #0003}
+.dialog-panel h2,.modal-panel h2,.community-dialog-panel h2{margin:0 0 12px;font-size:25px;letter-spacing:-.06em}
+.dialog-panel p,.modal-panel p{color:var(--muted);line-height:1.65}
+.dialog-input{margin:7px 0 13px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line)}
+.setting-row strong,.setting-row label{font-size:12px}
+.setting-row select,.setting-row input:not([type=checkbox]){max-width:190px;min-height:38px;padding:0 10px;border:1px solid var(--line);border-radius:2px;background:white;color:var(--ink)}
+.settings-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:20px}
+.settings-tab{padding:10px 13px;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--muted);font:9px "IBM Plex Mono",monospace;cursor:pointer}
+.settings-tab.active{border-color:var(--ink);background:var(--ink);color:white}
+.settings-pane{min-width:0}
+.avatar-options{display:flex;flex-wrap:wrap;gap:9px}
+.avatar-options button{width:42px;height:42px;border:1px solid var(--line);border-radius:2px;background:var(--surface-2);cursor:pointer}
+.avatar-options button.selected{border:2px solid var(--accent)}
+.community-dialog-panel{width:min(100%,980px);padding:0;overflow:hidden}
+.community-call-heading,.community-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:19px 22px;border-bottom:1px solid var(--line);background:#f7f5ef}
+.community-call-heading h2,.community-heading h2{margin:0;font-size:19px}
+.community-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;min-height:450px}
+.community-chat-main{display:flex;flex-direction:column;min-width:0;padding:18px;border-right:1px solid var(--line)}
+.community-messages{display:flex;flex:1;flex-direction:column;gap:11px;min-height:230px;max-height:55vh;overflow:auto;padding:8px 3px}
+.community-message{max-width:88%;padding:10px 12px;border:1px solid var(--line);border-radius:2px;background:#f8f6f0;color:var(--ink)}
+.community-message.own,.community-message.own-message{align-self:flex-end;border-color:#cbd4fa;background:#edf0ff}
+.community-message strong{font-size:11px}
+.community-message p{margin:5px 0 0;color:#50535a;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.community-message small,.chat-time{color:#8b8982;font-size:8px}
+.community-compose{display:flex;gap:8px;padding-top:13px;border-top:1px solid var(--line)}
+.community-compose input,.community-compose textarea{flex:1;min-width:0;min-height:42px;padding:10px;border:1px solid var(--line);border-radius:2px;background:white;color:var(--ink)}
+.community-online-panel{padding:18px;background:#f8f6f0}
+.community-online-panel h3{margin:0 0 13px;font-size:13px}
+.community-online-player,.community-incoming-call{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.community-player-name{display:flex;align-items:center;gap:8px;font-size:11px}
+.community-call-actions{display:flex;gap:5px}
+.community-call-actions .button,.community-call-controls .button{min-height:32px;padding:0 9px;font-size:8px}
+.community-call-panel{padding:18px;border-top:1px solid var(--line);background:#f8f6f0}
+.community-call-controls{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+#community-local-video,#community-remote-video{width:100%;max-height:300px;object-fit:cover;background:#171b24}
+#community-remote-audio{display:none}
+.community-call-status{margin:8px 0;color:var(--muted);font:9px "IBM Plex Mono",monospace}
+.chat-notification-stack{position:fixed;z-index:9500;top:18px;right:18px;display:grid;gap:8px;width:min(340px,calc(100vw - 36px))}
+.chat-notification{padding:13px 15px;border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
 /* Mobile */
-@media(max-width:600px){
-  .login-screen{padding:14px}
-  .login-layout{grid-template-columns:1fr;gap:22px;width:min(100%,440px);padding:4px}
-  .login-promo>.eyebrow{margin-top:28px}
-  .login-promo h1{font-size:39px;letter-spacing:-2.5px}
-  .login-promo .muted-copy{margin-top:11px;font-size:12px}
-  .login-system-status{display:none}
-  .login-panel{padding:22px;border-radius:18px}
-  .brand-glyph{width:40px;height:40px;font-size:23px}
-  .console-shell{grid-template-columns:1fr}
-  .sidebar{
-    position:fixed;z-index:100;top:auto;right:0;bottom:0;left:0;
-    display:flex;flex-direction:row;justify-content:space-around;align-items:center;
-    width:100%;height:72px;min-height:0;padding:7px 9px calc(7px + env(safe-area-inset-bottom));
-    border-top:1px solid #36334e;border-right:0;background:rgba(13,16,28,.94);
-    box-shadow:0 -12px 35px rgba(0,0,0,.28);backdrop-filter:blur(22px);
-  }
-  .sidebar-brand,.side-label,.sidebar-rule,.sidebar-spacer,.sidebar-device,.sidebar-profile{display:none}
-  .nav-item{position:relative;width:auto;height:52px;flex:1;flex-direction:column;gap:2px;padding:4px 0;border-radius:10px;font-size:8px}
-  .nav-item>span:not(.nav-symbol){display:block}
-  .nav-item .nav-symbol{height:24px;font-size:18px}
-  .nav-item.active{border-color:transparent;background:rgba(167,139,250,.12);box-shadow:none}
-  .nav-item.active:after{content:"";position:absolute;bottom:2px;width:19px;height:2px;border-radius:2px;background:var(--accent)}
-  .nav-count{display:none}
-  .main-shell{padding:0 15px calc(92px + env(safe-area-inset-bottom))}
-  .topbar{height:62px;gap:8px}
+@media(max-width:1000px){
+  .sidebar{gap:8px;padding:0 16px}
+  .sidebar-brand{margin-right:auto}
+  .nav-item{gap:5px;padding:0 7px;font-size:10px}
+  .profile-copy small{display:none}
+  .main-shell{padding-right:22px;padding-left:22px}
+  .library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .recent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .login-screen{align-items:start;padding:0;background:#e9e6dd}
+  .login-screen:before{inset:0 0 56%}
+  .login-layout{grid-template-columns:1fr;gap:28px;width:min(100%,520px);padding:26px 18px 35px}
+  .login-promo>.eyebrow{margin-top:34px}
+  .login-promo h1{font-size:clamp(42px,12vw,64px)}
+  .login-promo .muted-copy{margin-top:12px}
+  .login-system-status{margin-top:22px}
+  .login-panel{padding:22px}
+  .sidebar{position:sticky;top:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px;height:auto;min-height:0;padding:10px 12px}
+  .sidebar-brand{width:100%;margin:0 0 3px;padding:0 2px}
+  .sidebar-brand .brand-glyph{width:30px;height:30px;font-size:19px}
+  .sidebar-brand>span:last-child{font-size:12px}
+  .nav-item{flex:1;justify-content:center;gap:5px;height:38px;padding:0 5px;font-size:9px}
+  .nav-symbol{font-size:14px}
+  .nav-count{width:15px;height:15px;font-size:8px}
+  .sidebar-profile{margin:0;padding:3px 0 3px 7px}
+  .sidebar-profile .avatar{width:29px;height:29px}
+  .profile-copy{display:none}
+  .profile-more{display:none}
+  .main-shell{padding:0 14px 45px}
+  .topbar{height:51px}
   .breadcrumb{font-size:8px}
   .topbar-actions{gap:5px}
   .connection-status{display:none}
-  .icon-button{width:33px;height:33px;border-radius:10px}
-  .top-profile{gap:5px;height:36px;padding:0 7px;border-radius:10px;font-size:9px}
-  .top-profile .avatar{width:24px;height:24px}
-  .live-player-count{min-height:30px;gap:5px;padding:0 7px;font-size:6px}
-  .live-player-count .status-light{width:5px;height:5px;flex-basis:5px}
-  .live-player-count strong{font-size:10px}
-  .top-chat-button{min-width:34px;height:33px;padding:0 7px;font-size:7px}
-  .welcome-row{padding:26px 0 19px;gap:14px}
-  .welcome-row h1{font-size:29px;letter-spacing:-1.4px}
-  .welcome-row .muted-copy{font-size:11px}
-  .welcome-meta{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:11px 12px}
-  .welcome-meta .meta-label:nth-of-type(2){margin-left:auto}
-  .hero-card{min-height:430px;align-items:flex-start;border-radius:19px}
-  .hero-copy{width:100%;padding:25px 19px}
-  .hero-moon{right:8%;top:36%;width:78px;height:78px}
-  .hero-terrain{right:-24%;width:110%;height:52%}
-  .hero-copy h2{font-size:46px}
-  .hero-kicker{margin-top:25px}
-  .hero-description{max-width:310px;font-size:11px}
-  .hero-specs{gap:18px;margin-top:20px}
-  .hero-specs strong{font-size:8px}
-  .hero-actions{gap:7px}
-  .hero-actions .button{min-width:0;flex:1;padding:0 10px;font-size:8px}
+  .live-player-count{gap:4px;margin-right:0;font-size:7px}
+  .icon-button{width:31px;height:31px}
+  .top-chat-button{width:auto;padding:0 7px;font-size:8px}
+  .top-profile{gap:5px;height:32px;padding:0 5px;font-size:9px}
+  .top-profile .avatar{width:22px;height:22px}
+  .top-profile>span:nth-child(2){display:none}
+  .welcome-row{align-items:flex-start;flex-direction:column;gap:15px;padding:27px 0 20px}
+  .welcome-row h1{font-size:clamp(29px,8vw,42px)}
+  .welcome-meta{width:100%;max-width:300px}
+  .hero-card{min-height:350px}
+  .hero-copy{width:100%;padding:25px 20px}
+  .hero-copy h2{font-size:clamp(43px,12vw,62px)}
+  .hero-description{max-width:310px}
+  .hero-specs{gap:17px}
   .continue-section,.library-section{margin-top:34px}
-  .section-head{align-items:flex-start;gap:10px}
-  .section-head h2{font-size:23px}
-  .section-head .eyebrow{font-size:8px}
-  .text-button{font-size:8px}
-  .recent-grid{grid-template-columns:1fr}
+  .section-head{align-items:flex-start}
+  .section-head h2{font-size:25px}
+  .library-counter{gap:7px;padding-left:9px}
+  .library-counter strong{font-size:26px}
   .store-toolbar{align-items:stretch;flex-direction:column}
-  .filter-group{display:grid;grid-template-columns:repeat(3,1fr)}
-  .filter-button{padding:0 7px}
-  .library-grid,.extra-versions .library-grid{grid-template-columns:1fr}
-  .game-art{height:220px}
-  .game-info{padding:16px}
-  .game-info h3{font-size:14px}
-  .game-info p{min-height:0}
-  .button-card{min-height:42px}
-  .library-counter{padding:7px 9px}
-  .library-counter strong{font-size:23px}
-  .library-counter span{font-size:7px}
-  .console-footer{flex-wrap:wrap;gap:9px;font-size:7px}
-  .console-footer>span:nth-child(3){margin-left:0;width:100%;order:4}
-  .console-footer>span:last-child{margin-left:auto}
-  .dialog-backdrop{padding:10px}
-  .dialog-panel{max-height:calc(100dvh - 20px);padding:18px;border-radius:17px}
-  .dialog-head h2{font-size:25px}
-  .avatar-options{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .settings-tabs{gap:2px}
-  .settings-tab{padding:8px 7px;font-size:7px}
-  .setting-row{gap:10px}
-  .setting-row select{max-width:130px}
-  .game-topbar{height:50px;flex-basis:50px;padding:0 10px}
-  .game-exit{font-size:9px}
-  .game-now{max-width:45%;font-size:9px}
+  .filter-group{overflow:auto}
+  .filter-button{flex:1}
+  .library-grid{grid-template-columns:1fr}
+  .game-art{height:210px}
+  .recent-grid{grid-template-columns:1fr}
+  .community-layout{grid-template-columns:1fr}
+  .community-chat-main{border-right:0}
+  .community-online-panel{border-top:1px solid var(--line)}
+  .community-messages{max-height:38vh}
+  .community-dialog-panel{max-height:94vh}
+  .dialog-panel,.modal-panel{padding:19px}
+  .game-topbar{height:50px;flex-basis:50px;padding:0 9px}
+  .game-now{max-width:35%;font-size:8px}
   .game-now strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .game-actions{gap:4px}
-  .community-dialog-panel{padding:15px}
-  .community-messages{min-height:180px;max-height:42dvh}
-  .community-online-player,.community-incoming-call{align-items:flex-start;flex-direction:column}
-  .community-call-actions{width:100%}
-  .community-call-actions .button{flex:1}
-  .community-call-heading{align-items:flex-start;flex-direction:column}
-  .community-call-controls .button{flex:1}
-  .chat-notification-stack{top:70px;right:10px;width:min(320px,calc(100vw - 20px))}
-  .nav-item#nav-community .chat-unread-badge{position:absolute;top:0;right:calc(50% - 21px);min-width:14px;height:14px;font-size:7px}
+  .game-actions{gap:3px}
+  .game-exit,.game-actions .button{min-height:31px;padding:0 7px;font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+/* Exact component treatments for the existing dialog and network markup */
+.dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:20px}
+.dialog-head .eyebrow{margin-bottom:7px}
+.dialog-close{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
+.dialog-close:hover{border-color:var(--accent);background:#e9edff;color:var(--accent)}
+.dialog-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;padding-top:15px;border-top:1px solid var(--line);color:var(--muted);font:9px "IBM Plex Mono",monospace}
+.friends-list{display:grid;gap:0;margin-top:18px;border-top:1px solid var(--line)}
+.friend-entry{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.friend-entry>div{flex:1;min-width:0}
+.friend-entry strong,.friend-entry small{display:block}
+.friend-entry strong{font-size:12px}
+.friend-entry small{margin-top:4px;color:var(--muted);font-size:10px}
+.friend-status{padding:5px 7px;border:1px solid var(--line);color:var(--muted);font:8px "IBM Plex Mono",monospace}
+.friend-local{border-color:#b9d9c4;background:#edf7f0;color:var(--good)}
+.friend-note,.community-footnote{margin-top:15px;color:var(--muted);font:8px "IBM Plex Mono",monospace;line-height:1.6}
+.community-dialog-panel{width:min(100%,760px);padding:25px}
+.community-dialog-panel .dialog-head{margin-bottom:13px}
+.community-status-row{display:flex;align-items:center;gap:9px;padding:11px 13px;border:1px solid var(--line);background:#f7f5ef;color:var(--muted);font:9px "IBM Plex Mono",monospace}
+.community-online-count{margin-left:auto;color:var(--muted)}
+.community-online-count strong{color:var(--good)}
+.community-online-panel{margin:15px 0 0;padding:15px;border:1px solid var(--line);background:#f8f6f0}
+.community-section-label{margin-bottom:10px;color:var(--muted);font:9px "IBM Plex Mono",monospace}
+.community-online-users{display:grid;gap:7px}
+.community-empty{margin:0;padding:13px;border:1px dashed #c9c5bb;color:var(--muted);font-size:11px}
+.community-online-player{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:1px solid var(--line);background:white}
+.community-player-name{display:flex;align-items:center;gap:9px;min-width:0;font-size:11px;font-weight:600}
+.community-call-actions{display:flex;gap:5px}
+.community-call-actions .button{min-height:31px;padding:0 9px;font-size:8px}
+.community-incoming-calls{display:grid;gap:8px;margin-top:12px}
+.community-incoming-call{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid #e3c98d;background:#fff9e9}
+.community-incoming-call strong{font-size:11px}
+.community-call-panel{margin-top:13px;padding:15px;border:1px solid var(--line);background:#f8f6f0}
+.community-call-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;font:10px "IBM Plex Mono",monospace}
+.community-call-heading strong{color:var(--ink)}
+.community-call-heading span{color:var(--good)}
+.community-call-media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.community-call-media video{width:100%;max-height:240px;object-fit:cover;background:#151923}
+.community-call-controls{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.community-call-controls .button{min-height:35px}
+.community-messages{display:flex;flex-direction:column;gap:8px;min-height:130px;max-height:280px;overflow:auto;margin-top:15px;padding:12px;border:1px solid var(--line);background:#fff}
+.community-message{max-width:85%;padding:9px 11px;border:1px solid var(--line);background:#f7f5ef}
+.community-message.own,.community-message.own-message{align-self:flex-end;border-color:#cbd4fa;background:#edf0ff}
+.community-message strong{font-size:10px}
+.community-message p{margin:4px 0 0;color:#4e5158;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.community-message small{display:block;margin-top:5px;color:#929087;font:8px "IBM Plex Mono",monospace}
+.community-chat-form{display:flex;gap:8px;margin-top:10px}
+.community-chat-form input{flex:1;min-width:0;height:43px;padding:0 12px;border:1px solid var(--line);border-radius:2px;background:#fff;color:var(--ink)}
+.community-chat-form .button{min-width:100px}
+.profile-menu{position:fixed;z-index:6000;top:80px;right:clamp(15px,4vw,58px);display:grid;min-width:190px;padding:5px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow)}
+.profile-menu button{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:9px "IBM Plex Mono",monospace;text-align:left;cursor:pointer}
+.profile-menu button:last-child{border-bottom:0}
+.profile-menu button:hover{background:#edf0ff;color:var(--accent)}
+.profile-edit-preview{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);background:#f8f6f0}
+.profile-edit-preview strong,.profile-edit-preview small{display:block}
+.profile-edit-preview strong{font-size:13px}
+.profile-edit-preview small{margin-top:4px;color:var(--muted);font:8px "IBM Plex Mono",monospace}
+.field-help{color:var(--muted);font-size:11px;line-height:1.6}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:700px){
+ .community-dialog-panel{padding:17px}
+ .community-online-player,.community-incoming-call{align-items:flex-start;flex-direction:column}
+ .community-call-actions{width:100%}
+ .community-call-actions .button{flex:1}
+ .community-call-media{grid-template-columns:1fr}
+ .community-chat-form{flex-direction:column}
+ .community-chat-form .button{width:100%}
+ .dialog-foot{align-items:flex-start;flex-direction:column}
+ .profile-menu{top:118px;right:12px}
 }
