@@ -580,3 +580,9 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 #home-view .topbar .arcade-wordmark strong{color:#f3f7ff;font:700 23px Rajdhani,sans-serif;letter-spacing:2px}
 #home-view .topbar .arcade-wordmark span{margin-top:2px;color:#00d2ff;font:600 8px Rajdhani,sans-serif;letter-spacing:3px}
 @media(max-width:780px){#home-view .topbar .arcade-main-nav{justify-content:flex-start;overflow-x:auto}}
+
+/* Keep the community widget visible in its new home; friends dialog is explicitly opened by layout controller. */
+#arcade-community-slot{display:block!important;visibility:visible!important;min-width:0}
+#arcade-community-slot>.community-dialog-panel{display:block!important;visibility:visible!important;position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;max-height:none!important;overflow:visible!important}
+#friends-dialog:not([hidden]){display:grid!important;position:fixed!important;inset:0!important;z-index:99999!important;place-items:center!important;background:rgba(3,6,13,.82)!important;backdrop-filter:blur(9px)!important}
+#friends-dialog:not([hidden])>.dialog-panel{display:block!important;visibility:visible!important}
