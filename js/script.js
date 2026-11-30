@@ -596,8 +596,18 @@
   $("#top-settings").addEventListener("click",() => openDialog(settingsDialog));
   $("#network-settings-button")?.addEventListener("click",() => openDialog(settingsDialog));
   $("#network-friends-button")?.addEventListener("click",() => openDialog(friendsDialog));
-  $("#sidebar-profile").addEventListener("click",() => { profileMenu.hidden = !profileMenu.hidden; });
-  $("#top-profile").addEventListener("click",() => { profileMenu.hidden = !profileMenu.hidden; });
+  function toggleProfileMenu(anchor) {
+    const willOpen = profileMenu.hidden;
+    closeProfileMenu();
+    if (!willOpen) return;
+    const rect = anchor.getBoundingClientRect();
+    profileMenu.style.position = "fixed";
+    profileMenu.style.top = Math.min(window.innerHeight - 170, rect.bottom + 8) + "px";
+    profileMenu.style.right = Math.max(12, window.innerWidth - rect.right) + "px";
+    profileMenu.hidden = false;
+  }
+  $("#sidebar-profile").addEventListener("click",event => toggleProfileMenu(event.currentTarget));
+  $("#top-profile").addEventListener("click",event => toggleProfileMenu(event.currentTarget));
   $("#edit-profile").addEventListener("click",() => { openDialog(settingsDialog); selectSettingsTab("profile"); });
   $("#open-profile-settings").addEventListener("click",() => { openDialog(settingsDialog); selectSettingsTab("profile"); });
   $("#profile-signout").addEventListener("click",signOut);
@@ -605,6 +615,10 @@
   async function openCommunityChat() {
     closeOverlays();
     communityDialog.hidden = true;
+    const chatPanel = $("#arcade-community-slot .community-dialog-panel");
+    const chatInput = $("#community-chat-input");
+    chatPanel?.scrollIntoView({behavior:"smooth",block:"center"});
+    window.setTimeout(() => chatInput?.focus({preventScroll:true}), 180);
     if ("Notification" in window && Notification.permission === "default") {
       try { await Notification.requestPermission(); } catch (_) {}
     }
